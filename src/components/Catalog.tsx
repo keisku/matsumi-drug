@@ -153,6 +153,21 @@ const catalogData: ProductCategory[] = [
     ],
   },
   {
+    id: 'japan-flavonoids-association',
+    manufacturer: '日本フラボノイド研究会',
+    manufacturerReading: 'にほんふらぼのいどけんきゅうかい',
+    manufacturerUrl: 'https://japan-flavonoids-association.org/',
+    products: [
+      {
+        id: 'gbe-24',
+        name: 'イチョウ葉エキスGBE-24',
+        reading: 'ジィビィイー24',
+        detailUrl: 'https://japan-flavonoids-association.org/product/gbe_24/',
+        image: 'https://japan-flavonoids-association.org/assets/img/product/gbe_24/02/img-gbe24-grain-high-dose.jpg',
+      },
+    ],
+  },
+  {
     id: 'honomi',
     manufacturer: 'ホノミ漢方 剤盛堂薬品株式会社',
     manufacturerReading: 'ほのみかんぽう ざいせいどうやくひん',
