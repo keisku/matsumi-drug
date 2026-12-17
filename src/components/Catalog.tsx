@@ -154,9 +154,9 @@ const catalogData: ProductCategory[] = [
   },
   {
     id: 'japan-flavonoids-association',
-    manufacturer: '日本フラボノイド研究会',
-    manufacturerReading: 'にほんふらぼのいどけんきゅうかい',
-    manufacturerUrl: 'https://japan-flavonoids-association.org/',
+    manufacturer: 'アサヒグループ食品株式会社',
+    manufacturerReading: 'あさひぐるーぷしょくひん',
+    manufacturerUrl: 'https://www.asahi-gf.co.jp/',
     products: [
       {
         id: 'gbe-24',
@@ -214,6 +214,10 @@ const catalogData: ProductCategory[] = [
     ],
   },
 ];
+
+const catalogByManufacturer = [...catalogData].sort((a, b) =>
+  a.manufacturerReading.localeCompare(b.manufacturerReading, 'ja'),
+);
 
 const searchCatalog = createCatalogSearch(
   catalogData.flatMap<CatalogSearchItem>((category) => [
@@ -364,19 +368,17 @@ export function Catalog() {
 
           <nav className="catalog__intro" aria-label="メーカー目次">
             <ul className="catalog__toc">
-              {[...catalogData]
-                .sort((a, b) => a.manufacturerReading.localeCompare(b.manufacturerReading, 'ja'))
-                .map((category) => (
-                  <li key={category.id}>
-                    <a href={`#${category.id}`}>{category.manufacturer}</a>
-                  </li>
-                ))}
+              {catalogByManufacturer.map((category) => (
+                <li key={category.id}>
+                  <a href={`#${category.id}`}>{category.manufacturer}</a>
+                </li>
+              ))}
             </ul>
           </nav>
 
           <div className="catalog__categories">
-            {catalogData.map((category, catIndex) => (
-              <Fragment key={catIndex}>
+            {catalogByManufacturer.map((category) => (
+              <Fragment key={category.id}>
               <div id={category.id} className="catalog__category">
                 <h2 className="catalog__manufacturer">
                   {category.manufacturerUrl ? (
