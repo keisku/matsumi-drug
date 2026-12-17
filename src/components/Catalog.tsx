@@ -7,6 +7,7 @@ interface Product {
   id: string;
   name: string;
   reading?: string;
+  note?: string;
   detailUrl?: string;
   image?: string;
   internalUrl?: string;
@@ -109,6 +110,22 @@ const catalogData: ProductCategory[] = [
         reading: 'さめみろんえーす',
         detailUrl: 'https://nissei-marine.co.jp/product/item03',
 				image: 'https://nissei-marine.co.jp/sites/default/files/2021-02/ace.jpg',
+      },
+    ],
+  },
+  {
+    id: 'japan-clinic',
+    manufacturer: '日本クリニック株式会社',
+    manufacturerReading: 'にほんくりにっく',
+    manufacturerUrl: 'https://www.japanclinic.co.jp/',
+    products: [
+      {
+        id: 'balanstar-z',
+        name: 'バランスターZ',
+        reading: 'ばらんすたーぜっと',
+        note: '当店は、JCOE研究会専売品を販売しています',
+        detailUrl: 'https://www.japanclinic.co.jp/product/detail.php?id=15',
+        image: 'https://www.japanclinic.co.jp/cms/img/splat/1484036595_0.jpg',
       },
     ],
   },
@@ -360,6 +377,9 @@ export function Catalog() {
                         </h3>
                         {product.reading && (
                           <span className="catalog__product-reading">{product.reading}</span>
+                        )}
+                        {product.note && (
+                          <p className="catalog__product-note">{product.note}</p>
                         )}
                       </div>
                       {product.image && (
