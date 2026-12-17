@@ -40,7 +40,13 @@ export function Header() {
     <header className={`header ${isScrolled ? 'header--scrolled' : ''}`}>
       <div className="header__container container">
         <Link to="/" className="header__logo" onClick={handleLogoClick}>
-          <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="まつみ薬局" className="header__logo-image" />
+          <img
+            src={`${import.meta.env.BASE_URL}images/logo.png`}
+            alt="まつみ薬局"
+            width={330}
+            height={70}
+            className="header__logo-image"
+          />
         </Link>
 
         <div className="header__right">
@@ -83,7 +89,7 @@ export function Header() {
             </li>
             <li>
               <a href={LINE_URL} target="_blank" rel="noopener noreferrer" className="header__line">
-                <img src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png" alt="友だち追加" />
+                <img src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png" alt="友だち追加" width={232} height={72} />
               </a>
             </li>
           </ul>

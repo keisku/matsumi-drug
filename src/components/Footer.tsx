@@ -23,7 +23,13 @@ export function Footer() {
         <div className="footer__content">
           <div className="footer__brand">
             <button onClick={handleLogoClick} className="footer__logo">
-              <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="まつみ薬局" className="footer__logo-image" />
+              <img
+                src={`${import.meta.env.BASE_URL}images/logo.png`}
+                alt="まつみ薬局"
+                width={330}
+                height={70}
+                className="footer__logo-image"
+              />
             </button>
             <p className="footer__tagline">
               女性専門漢方相談、不妊の悩みなら、<br />
@@ -54,7 +60,7 @@ export function Footer() {
                 お問い合わせ
               </button>
               <a href={LINE_URL} target="_blank" rel="noopener noreferrer" className="footer__line">
-                <img src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png" alt="友だち追加" />
+                <img src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png" alt="友だち追加" width={232} height={72} />
               </a>
             </div>
           </div>
