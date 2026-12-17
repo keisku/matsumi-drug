@@ -77,6 +77,22 @@ const catalogData: ProductCategory[] = [
     ],
   },
   {
+    id: 'kenpria',
+    manufacturer: 'ケンプリア株式会社',
+    manufacturerReading: 'けんぷりあ',
+    manufacturerUrl: 'https://www.kenpria.com/',
+    products: [
+      {
+        id: 'ichiban-namashibori-aojiru',
+        name: '一番生搾り青汁',
+        reading: 'いちばんなましぼりあおじる',
+        note: '当店は、麦緑素研究会の有機栽培青汁を販売しています',
+        detailUrl: 'https://www.kenpria.com/product/011011/',
+        image: 'https://www.progreen.jp/progreen/img/photo02.jpg',
+      },
+    ],
+  },
+  {
     id: 'daiwa',
     manufacturer: '大和生物研究所',
     manufacturerReading: 'だいわせいぶつけんきゅうじょ',
