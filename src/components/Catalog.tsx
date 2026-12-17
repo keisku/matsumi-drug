@@ -144,8 +144,8 @@ const catalogData: ProductCategory[] = [
     products: [
       {
         id: 'balanstar-z',
-        name: 'バランスターZ',
-        reading: 'ばらんすたーぜっと',
+        name: '牡蠣肉エキス粒バランスター',
+        reading: 'ばらんすたー',
         note: '当店は、JCOE研究会専売品を販売しています',
         detailUrl: 'https://www.japanclinic.co.jp/product/detail.php?id=15',
         image: 'https://www.japanclinic.co.jp/cms/img/splat/1484036595_0.jpg',
