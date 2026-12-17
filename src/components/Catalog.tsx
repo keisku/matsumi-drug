@@ -148,7 +148,7 @@ const catalogData: ProductCategory[] = [
   {
     id: 'honomi',
     manufacturer: 'ホノミ漢方 剤盛堂薬品株式会社',
-    manufacturerReading: 'ほのみかんぽう',
+    manufacturerReading: 'ほのみかんぽう ざいせいどうやくひん',
     manufacturerUrl: 'https://www.zaiseido.co.jp/',
     products: [
       {
