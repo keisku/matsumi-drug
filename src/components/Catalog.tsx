@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import './Catalog.css';
+import { createCatalogSearch, type CatalogSearchItem } from '../utils/catalogSearch';
 import { openContactForm } from '../utils/openContactForm';
 
 interface Product {
@@ -18,8 +19,13 @@ interface ProductCategory {
   manufacturer: string;
   manufacturerReading: string;
   manufacturerUrl?: string;
+  searchTopics?: readonly (keyof typeof manufacturerTopics)[];
   products: Product[];
 }
+
+const manufacturerTopics = {
+  kampo: ['漢方', 'かんぽう'],
+} as const;
 
 const catalogData: ProductCategory[] = [
   {
@@ -27,6 +33,7 @@ const catalogData: ProductCategory[] = [
     manufacturer: '救心製薬株式会社',
     manufacturerReading: 'きゅうしんせいやく',
     manufacturerUrl: 'https://www.kyushin.co.jp/research/',
+    searchTopics: ['kampo'],
     products: [
       {
         id: 'kyushin-kannouganki',
@@ -150,6 +157,7 @@ const catalogData: ProductCategory[] = [
     manufacturer: 'ホノミ漢方 剤盛堂薬品株式会社',
     manufacturerReading: 'ほのみかんぽう ざいせいどうやくひん',
     manufacturerUrl: 'https://www.zaiseido.co.jp/',
+    searchTopics: ['kampo'],
     products: [
       {
         id: 'roilluck',
@@ -165,6 +173,7 @@ const catalogData: ProductCategory[] = [
     manufacturer: 'クラシエ薬品株式会社（漢方療法推進会）',
     manufacturerReading: 'くらしえやくひん',
     manufacturerUrl: 'https://www.kracie.co.jp/company/',
+    searchTopics: ['kampo'],
     products: [
       {
         id: 'kakkonto',
@@ -191,30 +200,25 @@ const catalogData: ProductCategory[] = [
   },
 ];
 
-type SearchItem = {
-  type: 'product' | 'manufacturer';
-  id: string;
-  label: string;
-  reading: string;
-  manufacturer: string;
-};
-
-const searchIndex: SearchItem[] = catalogData.flatMap((category) => [
-  {
-    type: 'manufacturer',
-    id: category.id,
-    label: category.manufacturer,
-    reading: category.manufacturerReading,
-    manufacturer: category.manufacturer,
-  },
-  ...category.products.map<SearchItem>((p) => ({
-    type: 'product',
-    id: p.id,
-    label: p.name,
-    reading: p.reading ?? '',
-    manufacturer: category.manufacturer,
-  })),
-]);
+const searchCatalog = createCatalogSearch(
+  catalogData.flatMap<CatalogSearchItem>((category) => [
+    {
+      type: 'manufacturer',
+      id: category.id,
+      label: category.manufacturer,
+      reading: category.manufacturerReading,
+      manufacturer: category.manufacturer,
+      topicTerms: category.searchTopics?.flatMap((topic) => manufacturerTopics[topic]),
+    },
+    ...category.products.map<CatalogSearchItem>((product) => ({
+      type: 'product',
+      id: product.id,
+      label: product.name,
+      reading: product.reading ?? '',
+      manufacturer: category.manufacturer,
+    })),
+  ]),
+);
 
 export function Catalog() {
   const [query, setQuery] = useState('');
@@ -245,17 +249,7 @@ export function Catalog() {
     }
   };
 
-  const matches = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return [];
-    return searchIndex
-      .filter(
-        (item) =>
-          item.label.toLowerCase().includes(q) ||
-          item.reading.toLowerCase().includes(q),
-      )
-      .slice(0, 8);
-  }, [query]);
+  const matches = useMemo(() => searchCatalog(query), [query]);
 
   const location = useLocation();
   useEffect(() => {
