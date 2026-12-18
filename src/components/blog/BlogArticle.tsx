@@ -1,4 +1,6 @@
 import { createElement, useEffect, type ReactNode } from 'react';
+import { sitePaths } from '../../siteLinks';
+import { DetailBackLink, DetailBreadcrumb } from '../DetailNavigation';
 import { getArticleBySlug } from './articles';
 import type { BlogSection, StandardBlogSection } from './articles';
 import './BlogArticle.css';
@@ -115,20 +117,14 @@ export default function BlogArticle({ slug }: { slug: string }) {
   const article = getArticleBySlug(slug);
 
   useEffect(() => {
-    if (!article) window.location.replace('/blog/');
+    if (!article) window.location.replace(sitePaths.blog);
   }, [article]);
 
   if (!article) return null;
 
   return (
-    <div className="blog-article-page">
-      <div className="blog-article__breadcrumb">
-        <div className="container">
-          <a href="/blog/">ブログ</a>
-          <span className="blog-article__breadcrumb-separator">/</span>
-          <span>{article.title}</span>
-        </div>
-      </div>
+    <div className="blog-article-page page-offset page-min-height">
+      <DetailBreadcrumb href={sitePaths.blog} label="ブログ" current={article.title} />
 
       <article className="blog-article section">
         <div className="container">
@@ -151,11 +147,7 @@ export default function BlogArticle({ slug }: { slug: string }) {
             )}
           </div>
 
-          <div className="blog-article__back">
-            <a href="/blog/" className="blog-article__back-link">
-              ← ブログ一覧に戻る
-            </a>
-          </div>
+          <DetailBackLink href={sitePaths.blog} spaced>← ブログ一覧に戻る</DetailBackLink>
         </div>
       </article>
     </div>

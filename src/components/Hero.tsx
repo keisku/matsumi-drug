@@ -5,7 +5,7 @@ const heroSrcSet = [490, 805, 1400].map((width) => `${imagePath}hero-${width}.we
 
 export function Hero() {
   return (
-    <section className="hero">
+    <section className="hero page-offset">
       <div className="hero__image-container">
         <img
           src={`${imagePath}hero-1400.webp`}

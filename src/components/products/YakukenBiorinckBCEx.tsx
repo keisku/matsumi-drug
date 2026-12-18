@@ -1,3 +1,4 @@
+import { yakukenSource } from '../../data/productSources';
 import { ProductDetailLayout } from './ProductDetailLayout';
 import { CaptionedImage } from './CaptionedImage';
 
@@ -21,8 +22,8 @@ export default function YakukenBiorinckBCEx() {
       packages={[
         { src: IMAGES.manual, alt: 'ヤクケンバイオリンクBCEx源液', label: 'BCEx源液' },
       ]}
-      manufacturer={{ name: 'クロレラ工業株式会社', url: 'https://www.chlorella.co.jp/' }}
-      detailUrl="https://www.chlorella.co.jp/business/products/yakuken/"
+      manufacturer={yakukenSource.manufacturer}
+      detailUrl={yakukenSource.detailUrl}
     >
       <section className="product-detail__section product-detail__effects-section">
         <h2 className="product-detail__section-title">ヤクケンバイオリンクBCEx源液のお知らせ</h2>

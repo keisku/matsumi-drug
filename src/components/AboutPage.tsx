@@ -7,7 +7,7 @@ const IMAGES = {
 
 export default function AboutPage() {
   return (
-    <div className="about-page">
+    <div className="about-page page-offset">
       <article className="about-page__content section">
         <div className="container">
           <section className="about-page__section">

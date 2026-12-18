@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { sitePaths } from '../../siteLinks';
+import { DetailBackLink, DetailBreadcrumb } from '../DetailNavigation';
 import './ProductDetail.css';
 import '../blog/BlogStandard.css';
 
@@ -32,14 +34,8 @@ export function ProductDetailLayout({
   children,
 }: ProductDetailLayoutProps) {
   return (
-    <div className="product-page">
-      <div className="product-page__breadcrumb">
-        <div className="container">
-          <a href="/catalog/">取扱商品</a>
-          <span className="product-page__breadcrumb-separator">/</span>
-          <span>{breadcrumbName}</span>
-        </div>
-      </div>
+    <div className="product-page page-offset page-min-height">
+      <DetailBreadcrumb href={sitePaths.catalog} label="取扱商品" current={breadcrumbName} />
 
       <article className="product-detail section">
         <div className="container">
@@ -85,11 +81,7 @@ export function ProductDetailLayout({
             </p>
           </section>
 
-          <div className="product-detail__back">
-            <a href="/catalog/" className="product-detail__back-link">
-              ← 取扱商品一覧に戻る
-            </a>
-          </div>
+          <DetailBackLink href={sitePaths.catalog}>← 取扱商品一覧に戻る</DetailBackLink>
         </div>
       </article>
     </div>

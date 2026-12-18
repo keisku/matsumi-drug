@@ -1,8 +1,9 @@
 import { renderToString } from 'react-dom/server';
 import { blogArticles } from './components/blog/articles';
-import { loadPage, staticPaths } from './sitePages';
+import { loadPage, normalizePagePath, staticPaths } from './sitePages';
+import { blogArticleHref } from './siteLinks';
 
-export const pagePaths = [...staticPaths, ...blogArticles.map(({ slug }) => `/blog/${slug}`)];
+export const pagePaths = [...staticPaths, ...blogArticles.map(({ slug }) => normalizePagePath(blogArticleHref(slug)))];
 
 const year = new Date().getFullYear();
 

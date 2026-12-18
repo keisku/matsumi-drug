@@ -1,6 +1,7 @@
 import './ConsultationStep.css';
 import { PHONE_NUMBER } from '../constants';
-import { openContactForm } from '../utils/openContactForm';
+import { homeSections } from '../siteLinks';
+import { ContactButton } from './ContactButton';
 
 export function ConsultationStep() {
   const steps = [
@@ -43,7 +44,7 @@ export function ConsultationStep() {
   ];
 
   return (
-    <section className="step section" id="step">
+    <section className="step section" id={homeSections.consultation}>
       <div className="container">
         <h2 className="step__heading">ご相談の流れ</h2>
         
@@ -105,9 +106,7 @@ export function ConsultationStep() {
         <div className="step__cta">
           <p className="step__cta-text">ご不明な点がございましたら、お気軽にお問い合わせください</p>
           <div className="step__cta-buttons">
-            <button onClick={openContactForm} className="step__cta-button step__cta-button--primary">
-              お問い合わせ
-            </button>
+            <ContactButton className="step__cta-button step__cta-button--primary" />
             <a href={`tel:${PHONE_NUMBER}`} className="step__cta-button step__cta-button--secondary">
               TEL: {PHONE_NUMBER}
             </a>

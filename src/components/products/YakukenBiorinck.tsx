@@ -1,3 +1,4 @@
+import { yakukenSource } from '../../data/productSources';
 import { ProductDetailLayout } from './ProductDetailLayout';
 import { CaptionedImage } from './CaptionedImage';
 
@@ -39,8 +40,8 @@ export default function YakukenBiorinck() {
         { src: IMAGES.main, alt: 'ヤクケンバイオリンク粒', label: '1000粒' },
         { src: IMAGES.package2000, alt: 'ヤクケンバイオリンク粒 2000粒', label: '1000粒×2本' },
       ]}
-      manufacturer={{ name: 'クロレラ工業株式会社', url: 'https://www.chlorella.co.jp/' }}
-      detailUrl="https://www.chlorella.co.jp/business/products/yakuken/"
+      manufacturer={yakukenSource.manufacturer}
+      detailUrl={yakukenSource.detailUrl}
     >
       <section className="product-detail__section product-detail__effects-section">
         <h2 className="product-detail__section-title">ヤクケンバイオリンク粒　Biorinckのお知らせ</h2>

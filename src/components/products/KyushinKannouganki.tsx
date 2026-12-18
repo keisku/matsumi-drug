@@ -1,3 +1,4 @@
+import { kyushinSource } from '../../data/productSources';
 import { ProductDetailLayout } from './ProductDetailLayout';
 
 const BASE_PATH = `${import.meta.env.BASE_URL}images/products/kyushinkannouganki/`;
@@ -249,8 +250,8 @@ export default function KyushinKannouganki() {
         { src: IMAGES.package90, alt: '救心感應丸氣 90粒（3粒×30包）', label: '90粒（3粒×30包）' },
         { src: IMAGES.package300, alt: '救心感應丸氣 300粒（3粒×100包）', label: '300粒（3粒×100包）' },
       ]}
-      manufacturer={{ name: '救心製薬株式会社', url: 'https://www.kyushin.co.jp/research/' }}
-      detailUrl="https://www.kyushin.co.jp/research/research03.html"
+      manufacturer={kyushinSource.manufacturer}
+      detailUrl={kyushinSource.detailUrl}
     >
       <section className="product-detail__section product-detail__effects-section">
         <h2 className="product-detail__section-title">『救心感應丸氣』の効能について詳しく解説します</h2>

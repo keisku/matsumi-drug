@@ -1,7 +1,3 @@
-.about-page {
-  padding-top: var(--header-height);
-}
-
 .about-page__content {
   background: var(--color-cream);
 }

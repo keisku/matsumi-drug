@@ -1,5 +1,6 @@
 import './Access.css';
 import { PHONE_NUMBER } from '../constants';
+import { homeSections } from '../siteLinks';
 
 export function Access() {
   const info = [
@@ -27,7 +28,7 @@ export function Access() {
   const googleMapsUrl = 'https://www.google.com/maps/search/?api=1&query=京都府南丹市園部町本町120番地+まつみ薬局';
 
   return (
-    <section className="access section" id="access">
+    <section className="access section" id={homeSections.access}>
       <div className="container">
         <h2 className="section-title">店舗情報・アクセス</h2>
         
