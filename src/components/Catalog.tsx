@@ -3,8 +3,12 @@ import './Catalog.css';
 import { createCatalogSearch, type CatalogSearchItem } from '../utils/catalogSearch';
 import { openContactForm } from '../utils/openContactForm';
 
-interface Product {
+interface CatalogAnchor {
   id: string;
+  previousId?: string;
+}
+
+interface Product extends CatalogAnchor {
   name: string;
   reading?: string;
   note?: string;
@@ -13,8 +17,7 @@ interface Product {
   internalUrl?: string;
 }
 
-interface ProductCategory {
-  id: string;
+interface ProductCategory extends CatalogAnchor {
   manufacturer: string;
   manufacturerReading: string;
   manufacturerUrl?: string;
@@ -142,7 +145,8 @@ const catalogData: ProductCategory[] = [
     manufacturerUrl: 'https://www.japanclinic.co.jp/',
     products: [
       {
-        id: 'balanstar-z',
+        id: 'balanstar',
+        previousId: 'balanstar-z',
         name: '牡蠣肉エキス粒バランスター',
         reading: 'ばらんすたー',
         note: '当店は、JCOE研究会専売品を販売しています',
@@ -152,7 +156,8 @@ const catalogData: ProductCategory[] = [
     ],
   },
   {
-    id: 'japan-flavonoids-association',
+    id: 'asahi-group-foods',
+    previousId: 'japan-flavonoids-association',
     manufacturer: 'アサヒグループ食品株式会社',
     manufacturerReading: 'あさひぐるーぷしょくひん',
     manufacturerUrl: 'https://www.asahi-gf.co.jp/',
@@ -238,6 +243,11 @@ const searchCatalog = createCatalogSearch(
   ]),
 );
 
+function CatalogAnchorAlias({ id, previousId }: CatalogAnchor) {
+  if (!previousId) return null;
+  return <span id={previousId} className="catalog__anchor-alias" data-catalog-anchor={id} aria-hidden="true" />;
+}
+
 export default function Catalog() {
   const [query, setQuery] = useState('');
   const [isFocused, setIsFocused] = useState(false);
@@ -270,9 +280,21 @@ export default function Catalog() {
   const matches = useMemo(() => searchCatalog(query), [query]);
 
   useEffect(() => {
+    const updateLegacyAnchor = () => {
+      const previousId = window.location.hash.slice(1);
+      const id = document.getElementById(previousId)?.dataset.catalogAnchor;
+      if (!id) return;
+
+      window.history.replaceState(window.history.state, '', `#${id}`);
+      document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    };
+
+    updateLegacyAnchor();
+    window.addEventListener('hashchange', updateLegacyAnchor);
     if (new URLSearchParams(window.location.search).get('search') === '1') {
-      inputRef.current?.focus();
+      inputRef.current?.focus({ preventScroll: Boolean(window.location.hash) });
     }
+    return () => window.removeEventListener('hashchange', updateLegacyAnchor);
   }, []);
 
   const handleSelect = (id: string) => {
@@ -377,6 +399,7 @@ export default function Catalog() {
             {catalogByManufacturer.map((category) => (
               <Fragment key={category.id}>
               <div id={category.id} className="catalog__category">
+                <CatalogAnchorAlias id={category.id} previousId={category.previousId} />
                 <h2 className="catalog__manufacturer">
                   {category.manufacturerUrl ? (
                     <a href={category.manufacturerUrl} target="_blank" rel="noopener noreferrer">
@@ -387,8 +410,9 @@ export default function Catalog() {
                   )}
                 </h2>
                 <div className="catalog__products">
-                  {category.products.map((product, prodIndex) => (
-                    <article key={prodIndex} id={product.id} className="catalog__product">
+                  {category.products.map((product) => (
+                    <article key={product.id} id={product.id} className="catalog__product">
+                      <CatalogAnchorAlias id={product.id} previousId={product.previousId} />
                       <div className="catalog__product-header">
                         <h3 className="catalog__product-name">
                           {product.detailUrl ? (
