@@ -1,10 +1,21 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
-import App from './App.tsx'
+import { loadPage } from './sitePages'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+const root = document.getElementById('root')!
+const pathname = root.dataset.page ?? window.location.pathname
+const year = root.dataset.year ? Number(root.dataset.year) : new Date().getFullYear()
+
+void loadPage(pathname, year).then((page) => {
+  if (!page) {
+    window.location.replace('/')
+    return
+  }
+  const app = <StrictMode>{page.content}</StrictMode>
+  if (root.dataset.page) {
+    hydrateRoot(root, app)
+  } else {
+    createRoot(root).render(app)
+  }
+})

@@ -85,7 +85,7 @@ export function ConsultationStep() {
                   
                   {step.image && (
                     <div className="step__card-image">
-                      <img src={step.image.src} width={step.image.width} height={step.image.height} alt={step.title} />
+                      <img src={step.image.src} width={step.image.width} height={step.image.height} alt={step.title} loading="lazy" />
                     </div>
                   )}
                 </div>

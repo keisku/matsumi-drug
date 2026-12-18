@@ -18,7 +18,7 @@ http://localhost:5173/ でアクセスできます。
 pnpm build
 ```
 
-`dist/` に静的ファイルが生成されます。
+`dist/` にページごとのHTMLと静的ファイルが生成されます。生成したHTMLは `pnpm preview` で確認できます。
 
 # lint
 

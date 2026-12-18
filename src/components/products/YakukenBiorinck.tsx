@@ -27,7 +27,7 @@ const IMAGES = {
   manualBack: `${BASE_PATH}482651-278x300.jpg`,
 };
 
-export function YakukenBiorinck() {
+export default function YakukenBiorinck() {
   return (
     <ProductDetailLayout
       breadcrumbName="ヤクケンバイオリンク"

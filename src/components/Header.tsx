@@ -1,14 +1,11 @@
 import { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router';
 import './Header.css';
 import { LINE_URL } from '../constants';
-import { useNavScroll } from '../hooks/useNavScroll';
+import { openContactForm } from '../utils/openContactForm';
 
-export function Header() {
+export function Header({ isHome }: { isHome: boolean }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const navigate = useNavigate();
-  const { isHomePage, scrollToSection, openContactForm } = useNavScroll();
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -18,28 +15,12 @@ export function Header() {
 
   const closeMenu = () => setIsMenuOpen(false);
 
-  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    closeMenu();
-    if (isHomePage) {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
-
-  const handleSearchClick = () => {
-    closeMenu();
-    navigate('/catalog', { state: { focusSearch: true } });
-  };
-
-  const handleSectionClick = (sectionId: string) => () => {
-    closeMenu();
-    scrollToSection(sectionId);
-  };
+  const homeHref = isHome ? '' : '/';
 
   return (
     <header className={`header ${isScrolled ? 'header--scrolled' : ''}`}>
       <div className="header__container container">
-        <Link to="/" className="header__logo" onClick={handleLogoClick}>
+        <a href={isHome ? '#top' : '/'} className="header__logo" onClick={closeMenu}>
           <img
             src={`${import.meta.env.BASE_URL}images/logo.png`}
             alt="まつみ薬局"
@@ -47,40 +28,40 @@ export function Header() {
             height={70}
             className="header__logo-image"
           />
-        </Link>
+        </a>
 
         <div className="header__right">
         <nav className={`header__nav ${isMenuOpen ? 'header__nav--open' : ''}`}>
           <ul className="header__nav-list">
             <li>
-              <Link to="/about" className="header__nav-link" onClick={closeMenu}>
+              <a href="/about/" className="header__nav-link" onClick={closeMenu}>
                 まつみ薬局について
-              </Link>
+              </a>
             </li>
             <li>
-              <button onClick={handleSectionClick('step')} className="header__nav-link">
+              <a href={`${homeHref}#step`} onClick={closeMenu} className="header__nav-link">
                 ご相談の流れ
-              </button>
+              </a>
             </li>
             <li>
-              <Link to="/catalog" className="header__nav-link" onClick={closeMenu}>
+              <a href="/catalog/" className="header__nav-link" onClick={closeMenu}>
                 取扱商品
-              </Link>
+              </a>
             </li>
             <li>
-              <Link to="/blog" className="header__nav-link" onClick={closeMenu}>
+              <a href="/blog/" className="header__nav-link" onClick={closeMenu}>
                 ブログ
-              </Link>
+              </a>
             </li>
             <li>
-              <button onClick={handleSectionClick('access')} className="header__nav-link">
+              <a href={`${homeHref}#access`} onClick={closeMenu} className="header__nav-link">
                 アクセス
-              </button>
+              </a>
             </li>
             <li className="header__nav-search-item">
-              <button onClick={handleSearchClick} className="header__nav-link">
+              <a href="/catalog/?search=1" onClick={closeMenu} className="header__nav-link">
                 検索
-              </button>
+              </a>
             </li>
             <li>
               <button onClick={openContactForm} className="header__nav-cta">
@@ -95,9 +76,9 @@ export function Header() {
           </ul>
         </nav>
 
-        <button
-          type="button"
-          onClick={handleSearchClick}
+        <a
+          href="/catalog/?search=1"
+          onClick={closeMenu}
           className="header__search-btn"
           aria-label="商品を検索"
         >
@@ -106,7 +87,7 @@ export function Header() {
             <line x1="20" y1="20" x2="16.65" y2="16.65" />
           </svg>
           <span className="header__search-label">検索</span>
-        </button>
+        </a>
 
         <button
           className={`header__menu-toggle ${isMenuOpen ? 'header__menu-toggle--open' : ''}`}

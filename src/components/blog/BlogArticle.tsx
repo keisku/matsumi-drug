@@ -1,5 +1,4 @@
-import { useParams, Link, Navigate } from 'react-router';
-import { createElement, type ReactNode } from 'react';
+import { createElement, useEffect, type ReactNode } from 'react';
 import { getArticleBySlug } from './articles';
 import type { BlogSection, StandardBlogSection } from './articles';
 import './BlogArticle.css';
@@ -112,19 +111,20 @@ function SectionContent({ section }: { section: BlogSection }) {
   );
 }
 
-export function BlogArticle() {
-  const { slug } = useParams<{ slug: string }>();
-  const article = slug ? getArticleBySlug(slug) : undefined;
+export default function BlogArticle({ slug }: { slug: string }) {
+  const article = getArticleBySlug(slug);
 
-  if (!article) {
-    return <Navigate to="/blog" replace />;
-  }
+  useEffect(() => {
+    if (!article) window.location.replace('/blog/');
+  }, [article]);
+
+  if (!article) return null;
 
   return (
     <div className="blog-article-page">
       <div className="blog-article__breadcrumb">
         <div className="container">
-          <Link to="/blog">ブログ</Link>
+          <a href="/blog/">ブログ</a>
           <span className="blog-article__breadcrumb-separator">/</span>
           <span>{article.title}</span>
         </div>
@@ -152,9 +152,9 @@ export function BlogArticle() {
           </div>
 
           <div className="blog-article__back">
-            <Link to="/blog" className="blog-article__back-link">
+            <a href="/blog/" className="blog-article__back-link">
               ← ブログ一覧に戻る
-            </Link>
+            </a>
           </div>
         </div>
       </article>

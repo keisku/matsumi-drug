@@ -12,7 +12,7 @@ const IMAGES = {
   cellWallThick: `${BASE_PATH}45913-300x253.jpg`,
 };
 
-export function YakukenBiorinckBCEx() {
+export default function YakukenBiorinckBCEx() {
   return (
     <ProductDetailLayout
       breadcrumbName="ヤクケン バイオリンクBCEx源液"

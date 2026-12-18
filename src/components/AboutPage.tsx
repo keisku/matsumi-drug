@@ -5,7 +5,7 @@ const IMAGES = {
   pharmacist: `${import.meta.env.BASE_URL}images/about/about03.jpg`,
 };
 
-export function AboutPage() {
+export default function AboutPage() {
   return (
     <div className="about-page">
       <article className="about-page__content section">

@@ -1,28 +1,16 @@
-import { Link, useNavigate } from 'react-router';
 import './Footer.css';
 import { LINE_URL, PHONE_NUMBER } from '../constants';
-import { useNavScroll } from '../hooks/useNavScroll';
+import { openContactForm } from '../utils/openContactForm';
 
-const CURRENT_YEAR = new Date().getFullYear();
-
-export function Footer() {
-  const navigate = useNavigate();
-  const { isHomePage, scrollToSection, openContactForm } = useNavScroll();
-
-  const handleLogoClick = () => {
-    if (isHomePage) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      navigate('/');
-    }
-  };
+export function Footer({ isHome, year }: { isHome: boolean; year: number }) {
+  const homeHref = isHome ? '' : '/';
 
   return (
     <footer className="footer">
       <div className="container">
         <div className="footer__content">
           <div className="footer__brand">
-            <button onClick={handleLogoClick} className="footer__logo">
+            <a href={isHome ? '#top' : '/'} className="footer__logo">
               <img
                 src={`${import.meta.env.BASE_URL}images/logo.png`}
                 alt="まつみ薬局"
@@ -30,7 +18,7 @@ export function Footer() {
                 height={70}
                 className="footer__logo-image"
               />
-            </button>
+            </a>
             <p className="footer__tagline">
               女性専門漢方相談、不妊の悩みなら、<br />
               昭和58年創業、京都府南丹市のまつみ薬局
@@ -39,11 +27,11 @@ export function Footer() {
 
           <div className="footer__links">
             <ul className="footer__links-list">
-              <li><Link to="/about">まつみ薬局について</Link></li>
-              <li><button onClick={() => scrollToSection('step')}>ご相談の流れ</button></li>
-              <li><Link to="/catalog">取扱商品</Link></li>
-              <li><Link to="/blog">ブログ</Link></li>
-              <li><button onClick={() => scrollToSection('access')}>アクセス</button></li>
+              <li><a href="/about/">まつみ薬局について</a></li>
+              <li><a href={`${homeHref}#step`}>ご相談の流れ</a></li>
+              <li><a href="/catalog/">取扱商品</a></li>
+              <li><a href="/blog/">ブログ</a></li>
+              <li><a href={`${homeHref}#access`}>アクセス</a></li>
             </ul>
           </div>
 
@@ -68,7 +56,7 @@ export function Footer() {
 
         <div className="footer__bottom">
           <p className="footer__copyright">
-            © {CURRENT_YEAR} まつみ薬局. All rights reserved.
+            © {year} まつみ薬局. All rights reserved.
           </p>
         </div>
       </div>

@@ -1,8 +1,7 @@
-import { Link } from 'react-router';
 import { blogArticles } from './articles';
 import './BlogList.css';
 
-export function BlogList() {
+export default function BlogList() {
   return (
     <div className="blog-list-page">
       <section className="blog-list section">
@@ -12,7 +11,7 @@ export function BlogList() {
           <div className="blog-list__grid">
             {blogArticles.map((article) => (
               <article key={article.slug} className="blog-card">
-                <Link to={`/blog/${article.slug}`} className="blog-card__link">
+                <a href={`/blog/${article.slug}/`} className="blog-card__link">
                   {article.thumbnail && (
                     <div className="blog-card__thumbnail">
                       <img
@@ -27,7 +26,7 @@ export function BlogList() {
                     <p className="blog-card__description">{article.description}</p>
                     <span className="blog-card__read-more">続きを読む →</span>
                   </div>
-                </Link>
+                </a>
               </article>
             ))}
           </div>

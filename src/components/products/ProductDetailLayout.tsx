@@ -1,4 +1,3 @@
-import { Link } from 'react-router';
 import type { ReactNode } from 'react';
 import './ProductDetail.css';
 import '../blog/BlogStandard.css';
@@ -36,7 +35,7 @@ export function ProductDetailLayout({
     <div className="product-page">
       <div className="product-page__breadcrumb">
         <div className="container">
-          <Link to="/catalog">取扱商品</Link>
+          <a href="/catalog/">取扱商品</a>
           <span className="product-page__breadcrumb-separator">/</span>
           <span>{breadcrumbName}</span>
         </div>
@@ -87,9 +86,9 @@ export function ProductDetailLayout({
           </section>
 
           <div className="product-detail__back">
-            <Link to="/catalog" className="product-detail__back-link">
+            <a href="/catalog/" className="product-detail__back-link">
               ← 取扱商品一覧に戻る
-            </Link>
+            </a>
           </div>
         </div>
       </article>

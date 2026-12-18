@@ -1,5 +1,4 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router';
 import './Catalog.css';
 import { createCatalogSearch, type CatalogSearchItem } from '../utils/catalogSearch';
 import { openContactForm } from '../utils/openContactForm';
@@ -239,7 +238,7 @@ const searchCatalog = createCatalogSearch(
   ]),
 );
 
-export function Catalog() {
+export default function Catalog() {
   const [query, setQuery] = useState('');
   const [isFocused, setIsFocused] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -270,13 +269,11 @@ export function Catalog() {
 
   const matches = useMemo(() => searchCatalog(query), [query]);
 
-  const location = useLocation();
   useEffect(() => {
-    const state = location.state as { focusSearch?: boolean } | null;
-    if (state?.focusSearch && inputRef.current) {
-      inputRef.current.focus();
+    if (new URLSearchParams(window.location.search).get('search') === '1') {
+      inputRef.current?.focus();
     }
-  }, [location]);
+  }, []);
 
   const handleSelect = (id: string) => {
     setQuery('');
@@ -422,9 +419,9 @@ export function Catalog() {
                         </div>
                       )}
                       {product.internalUrl && (
-                        <Link to={product.internalUrl} className="catalog__product-internal-link">
+                        <a href={`${product.internalUrl}/`} className="catalog__product-internal-link">
                           詳しく見る →
-                        </Link>
+                        </a>
                       )}
                     </article>
                   ))}

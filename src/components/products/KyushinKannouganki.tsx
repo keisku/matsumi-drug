@@ -237,7 +237,7 @@ function ReportPart({ heading, intro, image, alt }: { heading?: string; intro?: 
   );
 }
 
-export function KyushinKannouganki() {
+export default function KyushinKannouganki() {
   return (
     <ProductDetailLayout
       breadcrumbName="救心感應丸氣"
