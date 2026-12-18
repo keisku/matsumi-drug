@@ -29,7 +29,14 @@ function CatalogProductCard({ product }: { product: Product }) {
       {product.image && (
         <div className="catalog__product-image-wrapper">
           <a href={product.detailUrl} target="_blank" rel="noopener noreferrer">
-            <img src={product.image} alt={product.name} className="catalog__product-image" loading="lazy" />
+            <img
+              src={product.image.src}
+              width={product.image.width}
+              height={product.image.height}
+              alt={product.name}
+              className="catalog__product-image"
+              loading="lazy"
+            />
           </a>
         </div>
       )}

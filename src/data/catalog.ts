@@ -11,7 +11,11 @@ export interface Product extends CatalogAnchor {
   reading?: string;
   note?: string;
   detailUrl?: string;
-  image?: string;
+  image?: {
+    src: string;
+    width: number;
+    height: number;
+  };
   largeImage?: boolean;
   internalUrl?: string;
 }
@@ -41,7 +45,11 @@ export const catalogData: ProductCategory[] = [
         name: '救心感應丸氣',
         reading: 'きゅうしんかんのうがんき',
         detailUrl: kyushinSource.detailUrl,
-        image: 'https://www.kyushin.co.jp/research/img/kyushin_kannogan.png',
+        image: {
+          src: 'https://www.kyushin.co.jp/research/img/kyushin_kannogan.png',
+          width: 900,
+          height: 900,
+        },
         internalUrl: sitePaths.kyushin,
       },
       {
@@ -49,14 +57,22 @@ export const catalogData: ProductCategory[] = [
         name: '律鼓心',
         reading: 'りっこしん',
         detailUrl: 'https://www.kyushin.co.jp/research/research05.html',
-        image: 'https://www.kyushin.co.jp/research/img/rikkoshin.png',
+        image: {
+          src: 'https://www.kyushin.co.jp/research/img/rikkoshin.png',
+          width: 900,
+          height: 900,
+        },
       },
       {
         id: 'reiosan',
         name: '霊黄参',
         reading: 'れいおうさん',
         detailUrl: 'https://www.kyushin.co.jp/research/research01.html',
-        image: 'https://www.kyushin.co.jp/research/img/reiosan.png',
+        image: {
+          src: 'https://www.kyushin.co.jp/research/img/reiosan.png',
+          width: 900,
+          height: 900,
+        },
       },
     ],
   },
@@ -71,7 +87,11 @@ export const catalogData: ProductCategory[] = [
         name: 'ヤクケンバイオリンク',
         reading: 'やくけんばいおりんく',
         detailUrl: yakukenSource.detailUrl,
-        image: 'https://www.chlorella.co.jp/chlo-wp/wp-content/themes/chlorella/images/products/img_products1_biorinck@2x.jpg',
+        image: {
+          src: 'https://www.chlorella.co.jp/chlo-wp/wp-content/themes/chlorella/images/products/img_products1_biorinck@2x.jpg',
+          width: 928,
+          height: 736,
+        },
         internalUrl: sitePaths.yakuken,
       },
       {
@@ -79,7 +99,11 @@ export const catalogData: ProductCategory[] = [
         name: 'ヤクケン バイオリンクBCEx',
         reading: 'やくけんばいおりんくびーしーいーえっくす',
         detailUrl: yakukenSource.detailUrl,
-        image: 'https://www.chlorella.co.jp/chlo-wp/wp-content/themes/chlorella/images/products/img_products1_4_6.jpg',
+        image: {
+          src: 'https://www.chlorella.co.jp/chlo-wp/wp-content/themes/chlorella/images/products/img_products1_4_6.jpg',
+          width: 500,
+          height: 400,
+        },
         internalUrl: sitePaths.yakukenBCEx,
       },
     ],
@@ -96,7 +120,11 @@ export const catalogData: ProductCategory[] = [
         reading: 'いちばんなましぼりあおじる',
         note: '当店は、麦緑素研究会の有機栽培青汁を販売しています',
         detailUrl: 'https://www.kenpria.com/product/011011/',
-        image: 'https://www.progreen.jp/progreen/img/photo02.jpg',
+        image: {
+          src: 'https://www.progreen.jp/progreen/img/photo02.jpg',
+          width: 700,
+          height: 520,
+        },
       },
     ],
   },
@@ -111,7 +139,11 @@ export const catalogData: ProductCategory[] = [
         name: 'クマザサ抽出液ササヘルス',
         reading: 'くまざさちゅうしゅつえきささへるす',
         detailUrl: 'https://daiwaseibutsu.co.jp/lp/sasahealth_lp/refresh.php',
-        image: 'https://daiwaseibutsu.co.jp/lp/sasahealth_lp/assets/img/set_img_02.jpg',
+        image: {
+          src: 'https://daiwaseibutsu.co.jp/lp/sasahealth_lp/assets/img/set_img_02.jpg',
+          width: 310,
+          height: 250,
+        },
       },
     ],
   },
@@ -126,14 +158,22 @@ export const catalogData: ProductCategory[] = [
         name: 'サメミロン',
         reading: 'さめみろん',
         detailUrl: 'https://nissei-marine.co.jp/product/item01',
-        image: 'https://nissei-marine.co.jp/sites/default/files/2021-02/same300P.jpg',
+        image: {
+          src: 'https://nissei-marine.co.jp/sites/default/files/2021-02/same300P.jpg',
+          width: 450,
+          height: 350,
+        },
       },
       {
         id: 'samemiron-ace',
         name: 'サメミロンエース',
         reading: 'さめみろんえーす',
         detailUrl: 'https://nissei-marine.co.jp/product/item03',
-        image: 'https://nissei-marine.co.jp/sites/default/files/2021-02/ace.jpg',
+        image: {
+          src: 'https://nissei-marine.co.jp/sites/default/files/2021-02/ace.jpg',
+          width: 450,
+          height: 350,
+        },
       },
     ],
   },
@@ -151,7 +191,11 @@ export const catalogData: ProductCategory[] = [
         reading: 'ばらんすたー',
         note: '当店は、JCOE研究会専売品を販売しています',
         detailUrl: 'https://www.japanclinic.co.jp/product/detail.php?id=15',
-        image: 'https://www.japanclinic.co.jp/cms/img/splat/1484036595_0.jpg',
+        image: {
+          src: 'https://www.japanclinic.co.jp/cms/img/splat/1484036595_0.jpg',
+          width: 600,
+          height: 600,
+        },
       },
     ],
   },
@@ -167,7 +211,11 @@ export const catalogData: ProductCategory[] = [
         name: 'イチョウ葉エキスGBE-24',
         reading: 'ジィビィイー24',
         detailUrl: 'https://japan-flavonoids-association.org/product/gbe_24/',
-        image: 'https://japan-flavonoids-association.org/assets/img/product/gbe_24/02/img-gbe24-grain-high-dose.jpg',
+        image: {
+          src: 'https://japan-flavonoids-association.org/assets/img/product/gbe_24/02/img-gbe24-grain-high-dose.jpg',
+          width: 460,
+          height: 460,
+        },
       },
     ],
   },
@@ -183,7 +231,11 @@ export const catalogData: ProductCategory[] = [
         name: 'ロイルック錠',
         reading: 'ろいるっくじょう',
         detailUrl: 'https://www.zaiseido.co.jp/product/search.cgi?action=view_id&p_page_id=2&s_id=28',
-        image: 'https://www.zaiseido.co.jp/product/data_image/28-01.png',
+        image: {
+          src: 'https://www.zaiseido.co.jp/product/data_image/28-01.png',
+          width: 246,
+          height: 230,
+        },
       },
     ],
   },
@@ -199,21 +251,33 @@ export const catalogData: ProductCategory[] = [
         name: '葛根湯エキス顆粒Aクラシエ',
         reading: 'かっこんとう',
         detailUrl: 'https://www.kracie.co.jp/ph/k-suisinkai/product/packages/4987045070563/',
-        image: 'https://www.kracie.co.jp/ph/k-suisinkai/product/packages/4987045070563/img/product-img.webp',
+        image: {
+          src: 'https://www.kracie.co.jp/ph/k-suisinkai/product/packages/4987045070563/img/product-img.webp',
+          width: 400,
+          height: 400,
+        },
       },
       {
         id: 'ryokeijutsukanto',
         name: '漢方苓桂朮甘湯エキス顆粒S',
         reading: 'りょうけいじゅつかんとう',
         detailUrl: 'https://www.kracie.co.jp/ph/k-suisinkai/product/packages/4987045081019/',
-        image: 'https://www.kracie.co.jp/ph/k-suisinkai/product/packages/4987045081019/img/product-img.webp',
+        image: {
+          src: 'https://www.kracie.co.jp/ph/k-suisinkai/product/packages/4987045081019/img/product-img.webp',
+          width: 400,
+          height: 400,
+        },
       },
       {
         id: 'hangebyakujutsutemmato',
         name: '半夏白朮天麻湯エキス顆粒',
         reading: 'はんげびゃくじゅつてんまとう',
         detailUrl: 'https://www.kracie.co.jp/ph/k-suisinkai/product/packages/4987045180842/',
-        image: 'https://www.kracie.co.jp/ph/k-suisinkai/product/packages/4987045180842/img/product-img.webp',
+        image: {
+          src: 'https://www.kracie.co.jp/ph/k-suisinkai/product/packages/4987045180842/img/product-img.webp',
+          width: 400,
+          height: 400,
+        },
       },
     ],
   },
