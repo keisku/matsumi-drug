@@ -1,8 +1,20 @@
-import { useEffect, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, type ReactNode } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router';
-import { Header, Footer, Hero, About, Services, ConsultationStep, Access, Catalog, AboutPage } from './components';
-import { KyushinKannouganki, YakukenBiorinck, YakukenBiorinckBCEx } from './components/products';
-import { BlogList, BlogArticle } from './components/blog';
+import { Header, Footer, Hero, About, Services, ConsultationStep, Access } from './components';
+
+const AboutPage = lazy(() => import('./components/AboutPage').then(({ AboutPage }) => ({ default: AboutPage })));
+const Catalog = lazy(() => import('./components/Catalog').then(({ Catalog }) => ({ default: Catalog })));
+const KyushinKannouganki = lazy(() =>
+  import('./components/products/KyushinKannouganki').then(({ KyushinKannouganki }) => ({ default: KyushinKannouganki })),
+);
+const YakukenBiorinck = lazy(() =>
+  import('./components/products/YakukenBiorinck').then(({ YakukenBiorinck }) => ({ default: YakukenBiorinck })),
+);
+const YakukenBiorinckBCEx = lazy(() =>
+  import('./components/products/YakukenBiorinckBCEx').then(({ YakukenBiorinckBCEx }) => ({ default: YakukenBiorinckBCEx })),
+);
+const BlogList = lazy(() => import('./components/blog/BlogList').then(({ BlogList }) => ({ default: BlogList })));
+const BlogArticle = lazy(() => import('./components/blog/BlogArticle').then(({ BlogArticle }) => ({ default: BlogArticle })));
 
 function NavigationScroll() {
   const location = useLocation();
@@ -30,22 +42,30 @@ const home = page(
   </>
 );
 
+const loadingPage = (
+  <main className="route-loading">
+    <p className="container" role="status">ページを読み込み中です…</p>
+  </main>
+);
+
 function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <NavigationScroll />
       <Header />
-      <Routes>
-        <Route path="/" element={home} />
-        <Route path="/about" element={page(<AboutPage />)} />
-        <Route path="/catalog" element={page(<Catalog />)} />
-        <Route path="/products/kyushin-kannouganki" element={page(<KyushinKannouganki />)} />
-        <Route path="/products/yakuken-biorinck" element={page(<YakukenBiorinck />)} />
-        <Route path="/products/yakuken-biorinck-bcex" element={page(<YakukenBiorinckBCEx />)} />
-        <Route path="/blog" element={page(<BlogList />)} />
-        <Route path="/blog/:slug" element={page(<BlogArticle />)} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <Suspense fallback={loadingPage}>
+        <Routes>
+          <Route path="/" element={home} />
+          <Route path="/about" element={page(<AboutPage />)} />
+          <Route path="/catalog" element={page(<Catalog />)} />
+          <Route path="/products/kyushin-kannouganki" element={page(<KyushinKannouganki />)} />
+          <Route path="/products/yakuken-biorinck" element={page(<YakukenBiorinck />)} />
+          <Route path="/products/yakuken-biorinck-bcex" element={page(<YakukenBiorinckBCEx />)} />
+          <Route path="/blog" element={page(<BlogList />)} />
+          <Route path="/blog/:slug" element={page(<BlogArticle />)} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
       <Footer />
     </BrowserRouter>
   );
